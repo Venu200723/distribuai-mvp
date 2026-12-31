@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: distribuai-db
+    environment:
+      POSTGRES_USER: distribuai
+      POSTGRES_PASSWORD: distribuai_secret
+      POSTGRES_DB: distribuai
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U distribuai"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: distribuai-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:
